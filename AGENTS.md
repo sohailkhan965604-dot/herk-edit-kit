@@ -102,3 +102,16 @@ disabled; synthetic input must remain inside the virtual browser.
 For short-form edits, read `docs/SHORT-FORM.md` and `docs/EDITING-PLAYBOOK.md`
 (Nate's measured house style and lessons), and use the plan and footage
 validators. Structural checks supplement rendered video and audio review.
+
+## Sound: use the libraries, not code
+
+For every video, take music and sound effects from the files in this repo.
+Do not synthesize music or effects with code (ffmpeg tones, Web Audio, Python)
+unless the user asks for that.
+
+- Music: `assets/free-sfx-library/sounds/soundkit/music-beds/`.
+- Effects: `assets/sfx-kit/` (read its `GUIDE.md`), or search
+  `assets/free-sfx-library/CATALOG.csv`.
+- Copy the chosen files into the project's `assets/`, keep music low under voice,
+  and list the file names used when delivering the video.
+- If a library is missing, say so instead of generating a substitute.
