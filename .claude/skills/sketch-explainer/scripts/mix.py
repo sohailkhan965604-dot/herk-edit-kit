@@ -11,6 +11,8 @@ fx=np.zeros((N+SR*8,2)); plan=[]
 for c in Q['cues']:
     f,sy=sound.effect(c['name']); x=load(f); m=np.abs(x).max(1); x=x/m.max(); sy=int(np.argmax(m))/SR if sy is None else sy
     if c.get('len'): n=int(c['len']*SR); x=x[:n].copy(); k=min(len(x),int(.08*SR)); x[-k:]*=np.linspace(1,0,k)[:,None]
+    if 'fx' in L: # every effect equally audible: its loudest 50 ms sits L['fx'] dB from the voice, its peak never above the voice's
+        k=min(V*10**(L['fx']/20)/rms(x.mean(1)).max(),pk/np.abs(x).max()); x=x*k/(pk*L.get('sfx',.30)/.7*.7)
     i=int((c['t']-(0 if c.get('from')=='start' else sy))*SR); 
     if i<0: x=x[-i:]; i=0
     fx[i:i+len(x)]+=x[:len(fx)-i]*c.get('g',.7); plan.append((c['t'],c['name'],c.get('why','')))

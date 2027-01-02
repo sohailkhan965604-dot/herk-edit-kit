@@ -46,6 +46,7 @@ What they say in the current chat wins over this list.
 - An effect is an option on the thing that makes it: `icon('flask',{at:'small',sfx:'pop-medium-in'})`. Move the thing and the sound moves with it. A scene can also carry `sfx:[{name,at,g}]`.
 - `python3 scripts/sound.py search pop` lists ready names with their best use; results with a `/` come from the full library and work as names too.
 - 6-14 effects a minute, 1-3 in the first ten seconds. Good moments: the first drawing (a marker), a key object, a reveal, a chapter number, the right answer. Words and ordinary arrivals stay silent, or it turns to chatter.
+- `levels:{fx:-7}` makes every effect equally audible, 7 dB under the voice. Use it when effects are hard to hear, and always when the creator wants no music (`music:[]`): then also give objects their own sound (lock, rain, phone, page, steps).
 - Music: 1 track for a short film; for a long one 3-5, changed at chapters, and one that returns. `library/music.json` has moods, which are judged from titles and measurements, not by listening. For teaching, `casual-afternoon`, `at-home`, `peaceful-days`, `hot-spring-town` and `now-thats-automation` are the calm, unobtrusive ones. A track loops with a crossfade if the section is longer.
 
 ## Quality gate
