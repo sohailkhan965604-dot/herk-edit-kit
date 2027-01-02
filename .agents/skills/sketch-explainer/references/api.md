@@ -39,7 +39,7 @@ The page is 1920x1080, origin top left. Elements draw in the order given; later 
 **Faces:** happy grin laugh neutral sad worried shocked angry smug sleepy wow cry love
 **Hair:** tuft spiky bald long bun curly short scarf old
 **Wear:** tie headphones chef glasses crown cap cape beard backpack dupatta
-**Colours:** ink red grey card green yellow orange brown pink blue white, or any CSS colour
+**Colours:** ink red grey card green yellow orange brown pink blue white, or any CSS colour. `colors:{bg:'#8cc4f2',skin:'#f4f4f4',grey:'#5b6f82',blue:'#1d4fa3'}` beside `scenes` changes the page or any named colour for the whole film (keep the page light: ink is black; `skin` fills faces and hands, else they take the page colour)
 
 An icon that is missing: add it to `engine/icons.js` (box of -100..100, 3-8 strokes, same line, one or two fills), then look at it with `node scripts/still.js projects/gallery 14 icons.png`.
 

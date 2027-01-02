@@ -5,7 +5,7 @@ GlobalFonts.registerFromPath(F+'/anton-latin-400-normal.woff2','Ink');
 GlobalFonts.registerFromPath(F+'/anton-latin-ext-400-normal.woff2','InkExt');
 GlobalFonts.registerFromPath(F+'/khand-devanagari-700-normal.woff2','InkHindi');
 GlobalFonts.registerFromPath(F+'/lalezar-arabic-400-normal.woff2','InkUrdu');
-const C={bg:'#d1d1d1',ink:'#0c0c0c',red:'#d31c24',grey:'#929292',card:'#ededed',green:'#1f9a3c',yellow:'#f2d35b',orange:'#e9a23b',brown:'#7a4b2c',pink:'#f08fb0',blue:'#3b7dd8',white:'#ffffff'};
+const C={bg:'#d1d1d1',skin:'#d1d1d1',ink:'#0c0c0c',red:'#d31c24',grey:'#929292',card:'#ededed',green:'#1f9a3c',yellow:'#f2d35b',orange:'#e9a23b',brown:'#7a4b2c',pink:'#f08fb0',blue:'#3b7dd8',white:'#ffffff'};
 const col=c=>C[c]||c;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k;
 const ease={io:k=>{k=clamp(k);return k*k*(3-2*k)},out:k=>1-Math.pow(1-clamp(k),3),back:k=>{k=clamp(k);const s=1.7;return 1+(s+1)*Math.pow(k-1,3)+s*Math.pow(k-1,2)},lin:k=>clamp(k)};

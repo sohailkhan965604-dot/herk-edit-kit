@@ -15,6 +15,7 @@ function load(dir){
       if(e.sfx){const o=typeof e.sfx=='string'?{name:e.sfx}:e.sfx;cues.push({t:+(e.t0+(o.dt??(e.in=='pop'?.1:0))).toFixed(3),...o,why:o.why||`${e.kind} ${typeof e.s=="string"?e.s:e.n||""}`.trim(),scene:s.i+1})}}
     for(const o of s.sfx||[])cues.push({...o,t:at(o.at)+(o.dt||0),scene:s.i+1});
     if(Array.isArray(s.cam))s.cam=s.cam.map(q=>({x:960,y:540,z:1,...q,at:at(q.at)}))}
+  const col=S.colors||{};Object.assign(D.C,col,{skin:col.skin||col.bg||D.C.skin}); // e.g. colors:{bg:'#8cc4f2',skin:'#f4f4f4'}
   const mus=(S.music||[]).map(m=>{const r=v=>typeof v=='string'?find(v,0,1e9):v;return{...m,start:r(m.start)??0,end:r(m.end)??dur}});
   return{dir,dur,scenes:sc,cues:cues.sort((a,b)=>a.t-b.t),music:mus,levels:S.levels||{},W}}
 function cam(s,t){const k=clamp((t-s.t0)/(s.t1-s.t0));if(Array.isArray(s.cam)){const a=s.cam;if(t<=a[0].at)return a[0];for(let i=1;i<a.length;i++){const p=a[i-1],q=a[i],d=q.dur||.7;if(t<q.at)return p;if(t<q.at+d){const e=ease.io((t-q.at)/d);return{x:lerp(p.x,q.x,e),y:lerp(p.y,q.y,e),z:lerp(p.z,q.z,e)}}}return a[a.length-1]}

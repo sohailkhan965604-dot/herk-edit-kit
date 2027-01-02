@@ -35,7 +35,7 @@ function hair(k,front){const r=R,y=HY;
  bun:[ell(.085,y-r-.015,.045,.045,{f:'ink'}),path(`M-.118 ${y-.02} Q-.11 ${y-r-.02} 0 ${y-r-.02} Q.11 ${y-r-.02} .118 ${y-.02} Q.07 ${y-.085} -.02 ${y-.07} Q-.08 ${y-.06} -.118 ${y-.02} Z`,{f:'ink'})],
  curly:[-2.95,-2.6,-2.2,-1.8,-1.4,-1,-.6,-.2].map(a=>ell(Math.cos(a)*r*.98,y+Math.sin(a)*r*.98,.031,.031,{f:'ink'})),
  short:[path(`M-.12 ${y-.005} Q-.125 ${y-r-.025} 0 ${y-r-.028} Q.125 ${y-r-.025} .12 ${y-.005} Q.1 ${y-.06} .06 ${y-.075} Q0 ${y-.06} -.06 ${y-.075} Q-.1 ${y-.06} -.12 ${y-.005} Z`,{f:'ink'})],
- scarf:[path(`M-.1 ${y+.075} Q-.16 ${y-.03} -.1 ${y-.1} Q0 ${y-.19} .1 ${y-.1} Q.16 ${y-.03} .1 ${y+.075} Q.15 ${y+.16} .12 ${y+.2} Q0 ${y+.25} -.12 ${y+.2} Q-.15 ${y+.16} -.1 ${y+.075} Z`,{f:'red'}),ell(0,y+.012,.093,.1,{f:'bg'})],
+ scarf:[path(`M-.1 ${y+.075} Q-.16 ${y-.03} -.1 ${y-.1} Q0 ${y-.19} .1 ${y-.1} Q.16 ${y-.03} .1 ${y+.075} Q.15 ${y+.16} .12 ${y+.2} Q0 ${y+.25} -.12 ${y+.2} Q-.15 ${y+.16} -.1 ${y+.075} Z`,{f:'red'}),ell(0,y+.012,.093,.1,{f:'skin'})],
  old:[arc(-R,y+.01,.03,1.6,5.2,{s:'grey'}),arc(R,y+.01,.03,-2.1,1.5,{s:'grey'})]};
  return H[k]||H.tuft}
 function wear(k){const y=HY,r=R;return({
@@ -80,12 +80,12 @@ function person(c,P,s){const H=P.h,lw=H*.0088+.3,o={s:H,w:lw,seed:P.seed,wob:.9}
  D.ink(c,legs,seg(0,.28),o);D.ink(c,[line([[0,.586],[0,.27]])],seg(.24,.4),o);
  if(W.includes('tie'))D.ink(c,wear('tie'),seg(.36,.5),o);if(W.includes('dupatta'))D.ink(c,wear('dupatta'),seg(.36,.5),o);
  c.save();c.translate(hx*H,(br+dr)*H);c.translate(0,.27*H);c.rotate((s.tilt||0)+Math.sin(t*1.3+P.seed*2)*.012);c.translate(0,-.27*H);
- D.ink(c,[ell(0,HY,R,R,{a0:1.57,w:1.25,f:'bg'})],seg(.36,.62),o);if(!(W.includes('cap')&&['tuft','spiky'].includes(P.hair)))D.ink(c,hair(P.hair),seg(.56,.72),o);
+ D.ink(c,[ell(0,HY,R,R,{a0:1.57,w:1.25,f:'skin'})],seg(.36,.62),o);if(!(W.includes('cap')&&['tuft','spiky'].includes(P.hair)))D.ink(c,hair(P.hair),seg(.56,.72),o);
  for(const w of['beard','headphones','chef','crown','cap'])if(W.includes(w))D.ink(c,wear(w),seg(.66,.82),o);
  if(k>.7){c.globalAlpha*=seg(.7,.82);face(c,s.face,H,t,P.seed,s.talk,s.gaze);if(W.includes('glasses'))D.ink(c,wear('glasses'),1,o)}c.restore();
  const wv=(A.wave||0)*Math.sin(t*11)*.03,cl=(A.clap||0)*Math.abs(Math.sin(t*12))*.06,ty=s.pose=='type'?Math.sin(t*19)*.008:0;
  const arm=(q,s2)=>{let[ex,ey,hx2,hy]=q;if(run){const z=Math.sin(cyc+(s2>0?Math.PI:0));ex=-.02+z*.1;ey=.41;hx2=ex+.11;hy=.38-z*.04}else if(walk){const z=Math.sin(cyc+(s2>0?Math.PI:0))*.06;ex+=z*.5-.04*s2;hx2+=z-.05*s2}
-  hx2+=s2>0?wv+cl:-cl;hy+=ty*s2+br;const a=Math.atan2(hy-ey,hx2-ex);return[line([[0,.29+br],[ex,ey],[hx2,hy]]),ell(hx2+Math.cos(a)*.022,hy+Math.sin(a)*.022,.026,.018,{rot:a,f:'bg'})]};
+  hx2+=s2>0?wv+cl:-cl;hy+=ty*s2+br;const a=Math.atan2(hy-ey,hx2-ex);return[line([[0,.29+br],[ex,ey],[hx2,hy]]),ell(hx2+Math.cos(a)*.022,hy+Math.sin(a)*.022,.026,.018,{rot:a,f:'skin'})]};
  D.ink(c,arm(A.l,-1),seg(.72,.87),o);D.ink(c,arm(A.r,1),seg(.85,1),o);c.restore()}
 const mix=(a,b,k)=>{const f=q=>a[q].map((v,i)=>lerp(v,b[q][i],k)),n=q=>lerp(a[q]||0,b[q]||0,k);return{l:f('l'),r:f('r'),wide:n('wide'),droop:n('droop'),wave:n('wave'),clap:n('clap'),bounce:n('bounce')}};
 module.exports={person,POSES,FACES,mix};
