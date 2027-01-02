@@ -9,7 +9,7 @@ function load(dir){
   const S=require(path.resolve(dir,'story.js'))(K),sc=S.scenes;let prev=-1;
   sc.forEach((s,i)=>{let f=s.from;if(typeof f=='string'){const v=find(f,prev+.05,1e9);if(v==null)throw Error(`scene ${i+1}: "${f}" is not in the voice after ${prev.toFixed(1)}s. Next words: ${W.filter(w=>w.s>prev).slice(0,14).map(w=>w.w).join(' ')}`);prev=v;f=Math.max(0,v-LEAD)}else prev=f;s.t0=i?f:0;s.i=i});
   sc.forEach((s,i)=>s.t1=sc[i+1]?sc[i+1].t0:dur);const cues=[];
-  for(const s of sc){const at=v=>{if(v==null)return s.t0;if(typeof v=='number')return s.t0+v;if(typeof v=='object')return at(v.of)+(v.after||0);const r=find(v,s.t0-.05,s.t1);if(r==null)throw Error(`scene ${s.i+1} (${s.t0.toFixed(1)}-${s.t1.toFixed(1)}s): "${v}" is not said here. Said: ${W.filter(w=>w.s>=s.t0-.05&&w.s<s.t1).map(w=>w.w).join(' ')}`);return Math.max(s.t0,r-.06)};
+  for(const s of sc){const at=v=>{if(v==null)return s.t0;if(typeof v=='number')return s.t0+v;if(typeof v=='object')return(v.t??at(v.of))+(v.after||0);const r=find(v,s.t0-.05,s.t1);if(r==null)throw Error(`scene ${s.i+1} (${s.t0.toFixed(1)}-${s.t1.toFixed(1)}s): "${v}" is not said here. Said: ${W.filter(w=>w.s>=s.t0-.05&&w.s<s.t1).map(w=>w.w).join(' ')}`);return Math.max(s.t0,r-.06)};
     const x=s.x={at,near:(w,a,b)=>{const n=norm(w);if(!n)return null;const h=W.find(q=>q.s>=a&&q.s<Math.min(b,s.t1)&&q.n===n);return h?h.s-.04:null},env:t=>env[Math.round(t*30)]||0};
     for(const e of s.els){e.t0=at(e.at);e.t1=e.out!=null?at(e.out):null;e.M=(e.move||[]).map(m=>({...m,at:at(m.at)}));e.start(x);
       if(e.sfx){const o=typeof e.sfx=='string'?{name:e.sfx}:e.sfx;cues.push({t:+(e.t0+(o.dt??(e.in=='pop'?.1:0))).toFixed(3),...o,why:o.why||`${e.kind} ${typeof e.s=="string"?e.s:e.n||""}`.trim(),scene:s.i+1})}}

@@ -3,12 +3,12 @@
 module.exports=K=>{const{person,text,icon,scene}=K;
 return{
  music:[{file:'casual-afternoon',start:0,end:'number one',from:0,in:2,out:3,g:1,why:'...'}], // start/end: seconds or spoken words
- levels:{music:.20,sfx:.30,lufs:-15},   // optional; against the voice
+ levels:{music:.20,sfx:.30,lufs:-15},   // optional; against the voice. fx:-7 = effects that many dB from it, fxpeak:1.5 = higher peaks allowed
  scenes:[ scene('I asked two',[ ...elements ],{cam:'push',out:'fade'}) ]}}
 ```
 The page is 1920x1080, origin top left. Elements draw in the order given; later ones are on top.
 
-**Time.** `scene(from,...)`: `from` is the first words of the scene, looked for after the previous scene's start; the first scene is `0`. Inside a scene every `at` is one of: spoken words (`'two friends'`, first time they are said in this scene), seconds after the scene starts (`.4`), or `{after:.3,of:'two friends'}`. If a word comes twice, give more words. A wrong word stops with the list of what is said there. In a Roman script, write words exactly as in `script.txt`.
+**Time.** `scene(from,...)`: `from` is the first words of the scene, looked for after the previous scene's start; the first scene is `0`. Inside a scene every `at` is one of: spoken words (`'two friends'`, first time they are said in this scene), seconds after the scene starts (`.4`), `{after:.3,of:'two friends'}`, or `{t:83.2}` (second of the film). If a word comes twice, give more words. A wrong word stops with the list of what is said there. In a Roman script, write words exactly as in `script.txt`.
 
 ## On every element
 `x y` · `at` · `out` (leaves early, same kinds of time) · `in`: `'pop' 'draw' 'words' 'left' 'right' 'up' 'down' 'none'` · `move:[{at,x,y,s,rot,dur}]` · `rot` · `swing:.1` `shake:true` `float:8` · `alpha:.35` (a shadow, a ghost) · `sfx:'name'` or `{name,g:.7,len:.5,dt:0}` · `over:true` (overlap is meant) · `bleed:true` (off the page is meant)
@@ -16,7 +16,7 @@ The page is 1920x1080, origin top left. Elements draw in the order given; later 
 ## Blocks
 | Call | Notes |
 |---|---|
-| `person({hair,wear:[],pose,face,acts:[{at,pose,face,legs}],talk,flip,h:690,legs})` | `x` centre, `y` feet. `talk:true` moves the mouth with the voice: only for the one who is telling. `legs:'sit','walk','run'`; with walk or run add `move`. `flip` faces left |
+| `person({hair,wear:[],pose,face,acts:[{at,pose,face,legs}],talk,flip,h:690,legs})` | `x` centre, `y` feet. `skin:'red'` (also in `acts`: a blush). In a dialogue `talk:[[from,to],...]` in seconds opens only the speaker's mouth. `talk:true` moves the mouth with the voice: only for the one who is telling. `legs:'sit','walk','run'`; with walk or run add `move`. `flip` faces left |
 | `text('A SMALL *EXPERIMENT*',{size:84,align,sync})` | `*red*` `~grey~` `_struck out_`, `\n` new line, x,y = middle (or left edge with `align:'left'`). Words that are spoken land on the voice; `sync:false` turns that off. `in:'pop'` for one big word |
 | `badge('GROUP A',{color:'ink'\|'red'})` · `card('word')` | label, white word card |
 | `icon('flask',{s:1.4})` · `item('phone','PHONE AWAY',{s,size})` | `s:1` is 200 px. `item` adds the word below |

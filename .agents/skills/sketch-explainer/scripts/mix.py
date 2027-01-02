@@ -12,7 +12,7 @@ for c in Q['cues']:
     f,sy=sound.effect(c['name']); x=load(f); m=np.abs(x).max(1); x=x/m.max(); sy=int(np.argmax(m))/SR if sy is None else sy
     if c.get('len'): n=int(c['len']*SR); x=x[:n].copy(); k=min(len(x),int(.08*SR)); x[-k:]*=np.linspace(1,0,k)[:,None]
     if 'fx' in L: # every effect equally audible: its loudest 50 ms sits L['fx'] dB from the voice, its peak never above the voice's
-        k=min(V*10**(L['fx']/20)/rms(x.mean(1)).max(),pk/np.abs(x).max()); x=x*k/(pk*L.get('sfx',.30)/.7*.7)
+        k=min(V*10**(L['fx']/20)/rms(x.mean(1)).max(),pk*L.get('fxpeak',1)/np.abs(x).max()); x=x*k/(pk*L.get('sfx',.30)/.7*.7)
     i=int((c['t']-(0 if c.get('from')=='start' else sy))*SR); 
     if i<0: x=x[-i:]; i=0
     fx[i:i+len(x)]+=x[:len(fx)-i]*c.get('g',.7); plan.append((c['t'],c['name'],c.get('why','')))
@@ -35,7 +35,7 @@ for n,x in(('music',mu),('effects',fx)): sf.write(P+f'out/stem_{n}.wav',np.clip(
 def lufs(f):
     e=sp.run(['ffmpeg','-i',f,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr.split('Summary:')[1]; return float(e.split('I:')[1].split()[0]),float(e.split('Peak:')[1].split()[0])
 I,_=lufs(P+'out/mix.wav'); final=P+name+'.mp4'
-sp.run(['ffmpeg','-y','-v','error','-i',P+'out/picture.mp4','-i',P+'out/mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af',f'volume={L.get("lufs",-15)-I:.2f}dB,alimiter=limit=0.84:level=false:attack=3:release=60','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart','-t',str(D),final],check=True)
+sp.run(['ffmpeg','-y','-v','error','-i',P+'out/picture.mp4','-i',P+'out/mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af',f'volume={L.get("lufs",-15)-I:.2f}dB,alimiter=limit=0.74:level=false:attack=3:release=60','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart','-t',str(D),final],check=True)
 I,pkdb=lufs(final); A=load(final).mean(1)[:N]; k=min(len(A),N,SR*120); q=signal.correlate(A[:k],vo[:k],'full',method='fft'); lag=(int(np.argmax(q))-k+1)/SR*1000
 v=float(sp.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=duration','-of','csv=p=0',final],capture_output=True,text=True).stdout.strip().strip(','))
 print('\n'.join(f'{t:7.2f}  {n:34} {y}' for t,n,y in sorted(plan)))
