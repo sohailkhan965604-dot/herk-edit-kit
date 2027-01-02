@@ -1,0 +1,5 @@
+node_modules/
+library/cache/
+projects/*/out/
+projects/*/*.mp4
+projects/*/voice.wav

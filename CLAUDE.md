@@ -24,6 +24,7 @@ For one stage, load the matching local skill:
 | Motion-design showreels and brand reels cut to music | `motion-showreel` |
 | Existing May Shorts example maintenance | `short-form-video` |
 | New motion-graphics video from a brief | `make-a-video` |
+| Stick-figure explainer from a script and a recorded voice | `sketch-explainer` |
 | Website-inspired compositions | `website-to-hyperframes` |
 | Full raw-video edit | `edit-video` |
 | Silence removal | `cut-silences` |
