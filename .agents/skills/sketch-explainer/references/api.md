@@ -11,7 +11,7 @@ The page is 1920x1080, origin top left. Elements draw in the order given; later 
 **Time.** `scene(from,...)`: `from` is the first words of the scene, looked for after the previous scene's start; the first scene is `0`. Inside a scene every `at` is one of: spoken words (`'two friends'`, first time they are said in this scene), seconds after the scene starts (`.4`), or `{after:.3,of:'two friends'}`. If a word comes twice, give more words. A wrong word stops with the list of what is said there. In a Roman script, write words exactly as in `script.txt`.
 
 ## On every element
-`x y` · `at` · `out` (leaves early, same kinds of time) · `in`: `'pop' 'draw' 'words' 'left' 'right' 'up' 'down' 'none'` · `move:[{at,x,y,s,rot,dur}]` · `rot` · `swing:.1` `shake:true` `float:8` · `sfx:'name'` or `{name,g:.7,len:.5,dt:0}` · `over:true` (overlap is meant) · `bleed:true` (off the page is meant)
+`x y` · `at` · `out` (leaves early, same kinds of time) · `in`: `'pop' 'draw' 'words' 'left' 'right' 'up' 'down' 'none'` · `move:[{at,x,y,s,rot,dur}]` · `rot` · `swing:.1` `shake:true` `float:8` · `alpha:.35` (a shadow, a ghost) · `sfx:'name'` or `{name,g:.7,len:.5,dt:0}` · `over:true` (overlap is meant) · `bleed:true` (off the page is meant)
 
 ## Blocks
 | Call | Notes |
